@@ -1,0 +1,31 @@
+security:
+    password_hashers:
+        App\Entity\Usuario:
+            algorithm: auto
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\Usuario
+                property: email
+    firewalls:
+        dev:
+            pattern: ^/(_profiler|_wdt|assets|build)/
+            security: false
+        main:
+            pattern: ^/api
+            stateless: true
+            provider: app_user_provider
+            access_token:
+                token_handler: App\Security\ApiTokenHandler
+    access_control:
+        - { path: ^/api, methods: [OPTIONS], roles: PUBLIC_ACCESS }
+        - { path: '^/api/(login|register)$', methods: [POST], roles: PUBLIC_ACCESS }
+        - { path: '^/api/contacto$', methods: [POST], roles: PUBLIC_ACCESS }
+        - { path: '^/api/(categorias|platos|mesas|public)(/|$)', methods: [GET], roles: PUBLIC_ACCESS }
+        - { path: '^/api/admin(/|$)', roles: ROLE_ADMIN }
+        - { path: '^/api/(platos|mesas)(/|$)', roles: ROLE_ADMIN }
+        - { path: '^/api/(reservas|pedidos)$', methods: [GET], roles: ROLE_ADMIN }
+        - { path: '^/api/pedidos/[0-9]+(/|$)', roles: ROLE_ADMIN }
+        - { path: '^/api/reservas/[0-9]+/confirmar$', roles: ROLE_ADMIN }
+        - { path: '^/api/reservas/[0-9]+$', methods: [DELETE], roles: ROLE_ADMIN }
+        - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }

@@ -1,0 +1,286 @@
+/* ============================================================
+   MIS RESERVAS - DISEÑO PROFESIONAL Y SOBRIO
+   ============================================================ */
+
+.mis-reservas-page {
+    padding-top: 120px;
+    padding-bottom: 60px;
+    min-height: 100vh;
+    background: #0a0a0a;
+}
+
+.mis-reservas-page .title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--color-primary);
+    text-align: center;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.mis-reservas-page .text {
+    text-align: center;
+    color: #888;
+    font-size: 1rem;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* HEADER ACCIONES */
+.reservas-header-acciones {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.btn-nueva-reserva {
+    background: transparent;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    padding: 12px 30px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 800;
+    font-family: var(--font-fitz);
+    transition: all 0.3s;
+    letter-spacing: 1px;
+}
+
+.btn-nueva-reserva:hover {
+    background: var(--color-primary);
+    color: black;
+}
+
+/* GRID DE RESERVAS */
+.reservas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+    padding: 0 20px;
+}
+
+/* TARJETA DE RESERVA */
+.reserva-card {
+    background: #111;
+    border: 1px solid #222;
+    padding: 30px;
+    border-radius: 8px;
+    transition: border-color 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.reserva-card:hover {
+    border-color: var(--color-primary);
+}
+
+.reserva-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #222;
+    padding-bottom: 15px;
+}
+
+.reserva-header h3 {
+    color: #fff;
+    font-family: var(--font-fitz);
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.estado-badge {
+    font-size: 0.7rem;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 2px;
+}
+
+.estado-badge.PENDIENTE   { background: rgba(255, 193, 7, 0.12);  color: #ffc107; border: 1px solid rgba(255,193,7,0.4); }
+.estado-badge.CONFIRMADA  { background: rgba(40, 167, 69, 0.12);  color: #28a745; border: 1px solid rgba(40,167,69,0.4); }
+.estado-badge.CANCELADA   { background: rgba(220, 53, 69, 0.12);  color: #dc3545; border: 1px solid rgba(220,53,69,0.4); }
+.estado-badge.COMPLETADA  { background: rgba(99, 102, 241, 0.12); color: #818cf8; border: 1px solid rgba(99,102,241,0.4); }
+.estado-badge.NO_SHOW     { background: rgba(156, 163, 175, 0.1); color: #9ca3af; border: 1px solid rgba(156,163,175,0.3); }
+
+/* Sin reservas */
+.sin-reservas {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.sin-reservas p {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+}
+
+.btn-reservar-ahora {
+    display: inline-block;
+    background: var(--color-primary);
+    color: #000;
+    font-family: var(--font-fitz);
+    font-weight: 900;
+    font-size: 0.9rem;
+    padding: 14px 36px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 1.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(184, 134, 11, 0.25);
+}
+
+.btn-reservar-ahora:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(184, 134, 11, 0.45);
+    background: #d4a017;
+}
+
+.mensaje-error {
+    text-align: center;
+    color: #dc3545;
+    background: rgba(220, 53, 69, 0.08);
+    border: 1px solid rgba(220,53,69,0.3);
+    border-radius: 6px;
+    padding: 12px 20px;
+    margin: 0 auto 20px;
+    max-width: 500px;
+    font-size: 0.9rem;
+}
+
+.reserva-body p {
+    margin: 10px 0;
+    color: #999;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed #222;
+    padding-bottom: 5px;
+}
+
+.reserva-body strong {
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+.reserva-footer {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-editar, .btn-cancelar {
+    flex: 1;
+    padding: 10px;
+    font-family: var(--font-fitz);
+    font-weight: 800;
+    font-size: 0.8rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.btn-editar {
+    background: #222;
+    color: #fff;
+    border: 1px solid #444;
+}
+
+.btn-editar:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn-cancelar {
+    background: transparent;
+    color: #dc3545;
+    border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+.btn-cancelar:hover {
+    background: #dc3545;
+    color: white;
+}
+
+/* MODAL EDICIÓN CLIENTE */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+}
+
+.modal-edicion {
+    background: #111;
+    border: 1px solid #333;
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 8px;
+}
+
+.modal-edicion h2 {
+    color: var(--color-primary);
+    font-family: var(--font-fitz);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.campo-edicion {
+    margin-bottom: 20px;
+}
+
+.campo-edicion label {
+    display: block;
+    color: #666;
+    font-size: 0.7rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.campo-edicion input, .campo-edicion textarea {
+    width: 100%;
+    background: #000;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 12px;
+    border-radius: 4px;
+}
+
+.modal-acciones {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-guardar {
+    flex: 1;
+    background: var(--color-primary);
+    color: black;
+    border: none;
+    font-family: var(--font-fitz);
+    font-weight: 900;
+    padding: 12px;
+    cursor: pointer;
+}
+
+.btn-cerrar {
+    flex: 1;
+    background: transparent;
+    color: #666;
+    border: 1px solid #333;
+    font-family: var(--font-fitz);
+    padding: 12px;
+    cursor: pointer;
+}

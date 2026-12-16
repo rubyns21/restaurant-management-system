@@ -1,0 +1,160 @@
+/* 
+   FUENTES
+ */
+/* 
+   VARIABLES GLOBALES
+ */
+:root {
+  /* Colores */
+   /* --color-primary: #8c1d18;*/
+  --color-primary: #b8860b;
+  --color-secondary: #111111;
+
+  /* Tipografías */
+  --font-family: "Segoe UI", Arial, sans-serif;
+  --font-graffiti: 'Bebas Neue', sans-serif, cursive;
+   --font-fitz: 'Bebas Neue', sans-serif;
+
+  /* Texto */
+  --text-primary: #ffffff;
+  --text-secondary: #bdbdbd;
+
+  /* Layout */
+  --max-width: 1200px;
+  --padding: 16px;
+
+  /* HERO (GLOBAL) */
+  --hero-height: clamp(220px, 35vw, 480px);
+}
+
+/* 
+   RESET
+ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--color-secondary);
+  color: var(--text-primary);
+}
+
+/* 
+   CONTENEDORES
+ */
+.container {
+  max-width: var(--max-width);
+  margin: auto;
+  padding: 0 var(--padding);
+
+  min-height: 10vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* 
+   RESPONSIVE VARIABLES
+ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  :root {
+    --hero-height: clamp(200px, 40vw, 420px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  :root {
+    --padding: 12px;
+    --hero-height: 60vh;
+  }
+}
+
+/* Mobile pequeño */
+@media (max-width: 480px) {
+  :root {
+    --padding: 10px;
+    --hero-height: 50vh;
+  }
+}
+
+/* 
+   GRID GENERAL
+ */
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 
+   TEXTO RESPONSIVE
+ */
+.title {
+  font-size: 2rem;
+}
+
+.text {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .text {
+    font-size: 0.95rem;
+  }
+}
+
+/* 
+   VISIBILIDAD
+ */
+.hide-mobile {
+  display: block;
+}
+
+.show-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none;
+  }
+
+  .show-mobile {
+    display: block;
+  }
+}

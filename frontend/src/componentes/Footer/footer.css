@@ -1,0 +1,139 @@
+/*  PIE DE PÁGINA */
+.footer {
+  margin-top: auto;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  border-top: 5px solid black; /* línea negra (no me convence mucho)*/
+  padding-top: 1.5rem;         /* Da espacio entre la línea y el texto */
+}
+
+/* Bloque principal */
+.footer1 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  padding: 25px;
+  background-color: var(--color-primary);
+  color: var(--text-primary);
+  gap: 20px;
+  
+}
+
+/* Logo */
+.footer-logo {
+  text-align: left;
+  
+}
+
+  
+.footer-logo img {
+  width: 120px;
+  height: auto;
+  cursor: pointer;
+}
+
+.footer-logo img {
+  width: 100px;
+  height: auto;
+}
+
+/* Links */
+.footer-links {
+text-align: center;
+}
+
+
+/* Título */
+.footer-links h2 {
+margin-bottom: 12px;
+font-size: 1.6rem;
+}
+
+
+/* Párrafos en línea */
+.footer-links p {
+display: inline-block;
+margin: 0 12px;
+
+}
+
+
+/* Enlaces */
+.footer-links a {
+color: inherit;
+text-decoration: none;
+font-size: 1rem; /* cambia el tamaño */
+display: inline-block;
+transition: transform 0.2s ease, color 0.2s ease;
+}
+
+
+/* Hover */
+.footer-links a:hover {
+transform: scale(1.1);
+color: #000;
+}
+
+/* Redes */
+.footer-social {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+}
+
+.footer-social img {
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.footer-social img:hover {
+  transform: scale(1.2);
+  opacity: 0.8;
+}
+
+/* Derechos */
+.footer-derechos {
+  padding: 10px;
+  text-align: center;
+  background-color: var(--color-secondary);
+  color: var(--text-primary);
+}
+
+/*  RESPONSIVE FOOTER  */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .footer1 {
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+  }
+
+  .footer-logo,
+  .footer-social {
+    justify-self: center;
+    text-align: center;
+  }
+
+  .footer-social {
+    justify-content: center;
+  }
+}
+
+/* Móvil */
+@media (max-width: 480px) {
+  .footer1 {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .footer-logo img {
+    width: 80px;
+  }
+
+  .footer-social img {
+    width: 36px;
+    height: 36px;
+  }
+}

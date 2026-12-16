@@ -1,0 +1,76 @@
+/* 
+   SECCION NOSOTROS (WRAPPER)
+ */
+
+.reservas {
+    width: 100%;
+}
+
+/* HERO - Contenedor principal */
+.reservas-inner {
+    position: relative;
+    width: 100%;
+    min-height: 80vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* HERO - Foto de fondo */
+.reservas-foto {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    z-index: 0;
+    filter: saturate(1.5) contrast(0.8);
+}
+
+/* HERO - Overlay oscuro */
+.reservas-inner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.75));
+    z-index: 0;
+}
+
+/* HERO - Contenido centrado encima */
+.reservas-content {
+    position: relative;
+    z-index: 1;
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* HERO - Título */
+.reservas-title {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1.5px;
+    transform: skewX(-6deg);
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+}
+
+.reservas-title span {
+    display: block;
+    line-height: 1;
+}
+
+.reservas-title .big {
+    font-size: 5rem;
+}
+
+.reservas-title .small {
+    font-size: 3.5rem;
+}
+
+.reservas-title .white {
+    color: #ffffff;
+}
+
+.reservas-title .primary {
+    color: var(--color-primary);
+}

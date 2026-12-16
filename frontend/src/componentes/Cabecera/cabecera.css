@@ -1,0 +1,388 @@
+/*
+   CABECERA GENERAL
+*/
+.cabecera {
+  position: sticky; 
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background-color: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+/*
+   IZQUIERDA (LOGO)
+*/
+.cabecera-izquierda {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+width: 70px;
+height: auto;
+cursor: pointer;
+
+
+animation: moneda 2.5s linear infinite;
+
+
+transform-style: preserve-3d;
+will-change: transform;
+}
+
+
+@keyframes moneda {
+from {
+transform: perspective(800px) rotateY(0deg);
+}
+to {
+transform: perspective(800px) rotateY(360deg);
+}
+}
+/*
+   MENÚ PRINCIPAL 
+ */
+.menu-principal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+}
+
+.menu-principal a {
+  position: relative;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: color 0.2s ease, transform 0.2s ease;
+  font-family: 'Bebas Neue', sans-serif;
+  transform: skewX(-10deg);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* Subrayado animado */
+.menu-principal a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: width 0.25s ease;
+}
+
+.menu-principal a:hover {
+  color: var(--color-primary);
+}
+
+.menu-principal a:hover::after {
+  width: 100%;
+}
+
+/*
+   ACCESO USUARIO (DERECHA)
+ */
+.acceso-usuario {
+  position: relative;
+}
+
+.contenedor-acceso {
+  position: relative;
+  display: inline-block;
+}
+
+/* Botón */
+.boton-acceso {
+  background: none;
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+  color: var(--color-primary);
+  font-size: 0.95rem;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.boton-acceso:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.contenedor-acceso::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+
+.menu-desplegable-acceso {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 180px;
+  background-color: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 200;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  pointer-events: none;
+
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.contenedor-acceso:hover .menu-desplegable-acceso {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.opcion-acceso {
+  padding: 14px 18px;
+  text-decoration: none;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.opcion-acceso:hover {
+  background-color: #f4f4f4;
+}
+
+/* 
+   HAMBURGUESA (MÓVIL)
+ */
+.hamburguesa {
+  display: none;
+  background: none;
+  border: none;
+  width: 32px;
+  height: 24px;
+  cursor: pointer;
+  position: relative;
+}
+
+.hamburguesa span {
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background: var(--text-primary);
+  left: 0;
+  transition: 0.3s ease;
+}
+
+.hamburguesa span:nth-child(1) { top: 0; }
+.hamburguesa span:nth-child(2) { top: 10px; }
+.hamburguesa span:nth-child(3) { top: 20px; }
+
+.hamburguesa.abierto span:nth-child(1) {
+  transform: rotate(45deg);
+  top: 10px;
+}
+
+.hamburguesa.abierto span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburguesa.abierto span:nth-child(3) {
+  transform: rotate(-45deg);
+  top: 10px;
+}
+
+/* 
+CABECERA RESPONSIVE - CAMBIO DE BREAKPOINT A 1200PX DEBIDO AL VOLUMEN DE ENLACES
+*/
+
+@media (max-width: 1200px) {
+  .cabecera {
+    padding: 10px 20px;
+  }
+
+  .menu-principal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(15px);
+    gap: 30px;
+    z-index: 2000;
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .menu-principal.activo {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .hamburguesa {
+    display: block;
+    z-index: 2100;
+    order: 3;
+  }
+
+  .menu-principal a {
+    font-size: 2.5rem;
+    transform: none;
+    letter-spacing: 2px;
+  }
+
+  .acceso-usuario {
+    order: 2;
+    margin-left: auto;
+    margin-right: 10px;
+  }
+
+  .boton-acceso {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .logo {
+    width: 45px;
+    order: 1;
+  }
+}
+/* =========================
+   CARRITO SVG ELEGANTE
+========================= */
+.enlace-carrito-svg {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto; /* Empuja el carrito a la extrema derecha */
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.2s ease;
+  padding: 5px;
+}
+
+.enlace-carrito-svg::after {
+  display: none !important;
+}
+
+.enlace-carrito-svg:hover {
+  color: #ff9800; /* Color primario un poco más vibrante */
+  transform: translateY(-2px);
+}
+
+.carrito-badge {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  background-color: #ff3b30;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(255, 59, 48, 0.4);
+  line-height: 1;
+}
+
+.enlace-carrito-svg.animar {
+  animation: carritoPopSVG 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 
+   BOTON PANEL ADMIN DIRECTO
+*/
+.enlace-admin {
+  background: linear-gradient(135deg, rgba(231, 76, 60, 0.2) 0%, rgba(192, 57, 43, 0.8) 100%);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 1.1rem !important;
+  color: white !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 10px rgba(192, 57, 43, 0.3);
+  margin-left: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.enlace-admin::after {
+  display: none !important;
+}
+
+.enlace-admin:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 14px rgba(192, 57, 43, 0.5);
+}
+
+/* 
+   ENLACE MIS RESERVAS DESTACADO
+*/
+.enlace-mis-reservas {
+  color: var(--color-primary) !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(255, 152, 0, 0.3);
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: rgba(255, 152, 0, 0.05);
+  transition: all 0.3s ease !important;
+}
+
+.enlace-mis-reservas:hover {
+  background: rgba(255, 152, 0, 0.15) !important;
+  border-color: var(--color-primary);
+  transform: translateY(-2px) skewX(-10deg) !important;
+}
+
+@keyframes carritoPopSVG {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* =========================
+   AJUSTE RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .enlace-carrito-svg {
+    margin-left: 0;
+    margin-top: 10px;
+  }
+}
+
+/* =========================
+   BOTON CERRAR SESIÓN
+========================= */
+.btn-cerrar-sesion {
+  color: #ff4d4d !important;
+  font-weight: bold;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-cerrar-sesion:hover {
+  background-color: #ffe6e6 !important;
+  color: #cc0000 !important;
+}

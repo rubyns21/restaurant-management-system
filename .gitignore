@@ -1,0 +1,28 @@
+# Environment variables
+.env
+.env.local
+
+# Node
+node_modules/
+
+# Symfony
+backend/vendor/
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# IDEs
+.vscode/
+.idea/
+
+!backend/.env
+backend/public/uploads/*
+!backend/public/uploads/.htaccess
+!backend/public/uploads/.gitkeep
+frontend/dist/
